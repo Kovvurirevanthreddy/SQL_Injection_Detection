@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Monitoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div>
+                <h1>Security Monitoring Dashboard</h1>
+                <p>Welcome, {{ username }}</p>
+            </div>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </header>
+
+        <section class="stats-container">
+            <div class="stat-card">
+                <h3>Total Detected Attacks</h3>
+                <p>{{ total_attacks }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Blocked Attempts</h3>
+                <p>{{ blocked_attacks }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>System Status</h3>
+                <p class="safe">Protected</p>
+            </div>
+        </section>
+
+        <section class="logs-section">
+            <h2>Detected Attack Logs</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attempted Input</th>
+                        <th>Attack Type</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in attack_logs %}
+                    <tr>
+                        <td>{{ log["attempted_input"] }}</td>
+                        <td>{{ log["attack_type"] }}</td>
+                        <td>{{ log["timestamp"] }}</td>
+                        <td><span class="blocked">Blocked</span></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No attacks detected yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </div>
+</body>
+</html>
